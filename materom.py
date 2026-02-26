@@ -114,7 +114,7 @@ async def navigate_and_download(page, dirs):
 async def run(username, password, headless=True):
     """Main Nextcloud scraper entry point."""
     dirs = create_run_directory("nextcloud") 
-    logger = setup_logging(dirs["base_dir"])
+    logger = setup_logging(dirs["base_dir"], dirs["log_dir"])
     
     logger.info(f"--- STARTING NEXTCLOUD SCRAPER: {dirs['run_id']} ---")
     

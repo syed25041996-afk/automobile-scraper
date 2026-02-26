@@ -3,6 +3,7 @@ master_runner.py - Orchestrates all extractors
 """
 import asyncio
 import logging
+import apfautoparts
 from utils import setup_logging, create_run_directory, get_credentials, get_headless, run_async
 
 # Import your scripts (ensure they have an async run() function)
@@ -17,7 +18,7 @@ async def main():
     """Main orchestrator for all scrapers."""
     # Setup a master log for this entire batch
     dirs = create_run_directory("master_batch")
-    logger = setup_logging(dirs["base_dir"])
+    logger = setup_logging(dirs["base_dir"], dirs["log_dir"])
     logger.info("--- STARTING ALL SCRAPERS ---")
     
     # Get global settings
@@ -27,11 +28,12 @@ async def main():
     # Each tuple: (name, module, credential_key)
     scrapers = [
         ("AutoCar", autocar, 'autocar'),
-        ("Brechmann", brechmann, 'brechmann'),
+        # ("Brechmann", brechmann, 'brechmann'), # Commented out as the downloaded files go to the email and not the local system
         ("Conex", conex, 'conex'),
         ("Materom", materom, 'materom'),
         ("Neoparta", neoparta, 'neoparta'),
         ("Technoparts", technoparts, 'technoparts'),
+        ("APF Auto Parts", apfautoparts, 'apfautoparts'),  # Using APF's module as an example
     ]
     
     results = []

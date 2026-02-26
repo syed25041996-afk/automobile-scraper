@@ -44,7 +44,7 @@ async def login(page, username, password, screenshot_dir):
     
     async with page.expect_navigation() as nav_info:
         await page.click(LOGIN_BUTTON_SELECTOR)
-    login_response = nav_info.value
+    login_response = await nav_info.value
     
     logger.info(f"LOGIN STATUS: {login_response.status}")
     
@@ -95,7 +95,7 @@ async def run(username, password, headless=True):
     """Main scraper entry point."""
     # Initialize directories and logging
     dirs = create_run_directory("autocar")
-    logger = setup_logging(dirs["base_dir"])
+    logger = setup_logging(dirs["base_dir"], dirs["log_dir"])
     
     logger.info(f"--- STARTING SCRAPER: {dirs['run_id']} ---")
     

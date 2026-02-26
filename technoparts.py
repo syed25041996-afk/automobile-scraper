@@ -126,7 +126,7 @@ async def navigate_and_download(page, dirs):
 async def run(username, password, headless=True):
     """Main Technoparts scraper entry point."""
     dirs = create_run_directory("technoparts") 
-    logger = setup_logging(dirs["base_dir"])
+    logger = setup_logging(dirs["base_dir"], dirs["log_dir"])
     
     logger.info(f"--- STARTING TECHNOPARTS SCRAPER: {dirs['run_id']} ---")
     

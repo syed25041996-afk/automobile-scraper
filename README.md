@@ -1,123 +1,126 @@
-# UCAL Scraper - Complete Guide
+# UCAL Scraper - Complete Guide for Beginners
 
-> A beginner-friendly guide to understanding and running the UCAL scraper project.
+> A complete step-by-step guide for beginners to understand and run the UCAL scraper project from scratch.
 
 ---
 
-## 📚 What Does This Project Do?
+## 🎯 What Does This Program Do?
 
-This project automatically downloads price files (Excel and CSV) from multiple automotive supplier portals:
+This program automatically logs into different automotive parts supplier websites and downloads their price lists (Excel and CSV files) for you. Instead of manually visiting each website and downloading files one by one, this scraper does it all automatically!
 
+**Supported Suppliers:**
 - **AutoCar** - Dutch automotive parts portal
-- **Materom** - Parts supplier
+- **Materom** - European parts supplier
 - **Neoparta** - European automotive parts
 - **Brechmann** - German parts supplier
 - **Conex** - Parts distribution
 - **Technoparts** - Technical parts portal
-
-The downloaded files contain parts data (part numbers, prices, descriptions, brands) that are used for inventory and pricing.
-
----
-
-## 🗂️ Project Structure
-
-```
-UCAL Scraper/
-├── utils.py              # Common functions used by all scrapers
-├── extract.py            # Master runner - runs all scrapers at once
-├── README.md             # You're reading this!
-│
-├── Source Scrapers/      # Individual scrapers for each supplier
-│   ├── autobot.py
-│   ├── materom.py
-│   ├── neoparta.py
-│   ├── brechmann.py
-│   ├── conex.py
-│   └── technoparts.py
-│
-└── runs/                 # Where downloaded files are saved
-    └── {source}_run_{timestamp}/
-        ├── files/        # Downloaded Excel/CSV files
-        ├── screenshots/ # Debug screenshots
-        └── execution_report.log  # Log file
-```
+- **APF Autoparts** - Auto parts supplier
 
 ---
 
-## ⚙️ How It Works (Code Flow)
+## 📋 Prerequisites
 
-### 1. START: Master Runner (`extract.py`)
+Before you begin, make sure you have:
 
-```python
-# This is the entry point - it runs ALL scrapers
-import autobot
-import materom
-# ... imports other scrapers
+1. **Python installed** on your computer (version 3.8 or higher)
+   - Download from: https://www.python.org/downloads/
 
-# For each scraper, it calls:
-await module.run(headless=True)
-```
-
-### 2. SETUP: Create Directories (`utils.py`)
-
-Each run creates a timestamped folder:
-```
-runs/autocar_run_2026-Feb-19_0900/
-```
-
-This keeps downloads organized by date and time.
-
-### 3. LOGIN: Authenticate (`autobot.py` and others)
-
-Each scraper:
-1. Opens a browser (Chrome)
-2. Goes to the supplier's login page
-3. Enters username and password
-4. Clicks login
-
-### 4. NAVIGATE: Find Price Files
-
-After login, the scraper:
-1. Goes to the "Price Files" or "Downloads" section
-2. Finds all download buttons
-3. Takes a screenshot for debugging
-
-### 5. DOWNLOAD: Save Files
-
-For each file button:
-1. Clicks the download button
-2. Waits for the file to download
-3. Saves it to `runs/{source}_run_{timestamp}/files/`
-
-### 6. REPORT: Log Results
-
-The scraper logs:
-- How many files were downloaded
-- Any errors that occurred
-- Total time taken
+2. **A code editor** (optional but recommended)
+   - VS Code: https://code.visualstudio.com/
+   - Or use Notepad/Notepad++
 
 ---
 
-## 🚀 How to Run (Step by Step)
+## 🚀 Step-by-Step Setup Guide
 
-### Prerequisites
+### Step 1: Install Python
 
-You need Python installed. Install dependencies:
+1. Go to https://www.python.org/downloads/
+2. Click the "Download Python" button
+3. Run the installer
+4. **IMPORTANT:** Check the box that says "Add Python to PATH"
+5. Click "Install Now"
+
+### Step 2: Download the Project
+
+1. Download the project files (or clone from git)
+2. Extract the zip file to a folder
+3. Open your terminal/command prompt
+4. Navigate to the project folder:
+   ```
+   cd path/to/UCAL Scraper
+   ```
+
+### Step 3: Install Required Libraries
+
+In your terminal, run this command:
 
 ```bash
-pip install playwright pandas openpyxl
+pip install playwright pandas openpyxl python-dotenv
+```
+
+Then install the browser:
+
+```bash
 playwright install chromium
 ```
 
+### Step 4: Set Up Your Credentials
+
+This is the most important step! You need to create a `.env` file with your login credentials.
+
+1. Create a new file named `.env` in the project folder
+2. Copy the example below and fill in your credentials:
+
+```env
+# NEOPARTA credentials
+SCRAPER_NEOPARTA_USERNAME=your_email@company.com
+SCRAPER_NEOPARTA_PASSWORD=your_password
+
+# APF credentials
+SCRAPER_APF_USERNAME=your_email@company.com
+SCRAPER_APF_PASSWORD=your_password
+SCRAPER_APF_API_KEY=your_api_key_here
+
+# BRECHMANN credentials
+SCRAPER_BRECHMANN_USERNAME=your_email@company.com
+SCRAPER_BRECHMANN_PASSWORD=your_password
+
+# CONEX credentials
+SCRAPER_CONNEX_USERNAME=your_username
+SCRAPER_CONNEX_PASSWORD=your_password
+
+# TECHNOPARTS credentials
+SCRAPER_TECHNOPARTS_USERNAME=your_username
+SCRAPER_TECHNOPARTS_PASSWORD=your_password
+
+# MATEROM credentials
+SCRAPER_MATEROM_USERNAME=your_username
+SCRAPER_MATEROM_PASSWORD=your_password
+
+# AUTOCAR credentials
+SCRAPER_AUTOCAR_USERNAME=your_email@company.com
+SCRAPER_AUTOCAR_PASSWORD=your_password
+```
+
+**Important:** Replace all the placeholder values (`your_email@company.com`, `your_password`, etc.) with your actual login credentials for each website.
+
+---
+
+## ▶️ How to Run the Program
+
 ### Option 1: Run All Scrapers at Once
+
+This will run ALL scrapers one after another:
 
 ```bash
 python extract.py
 ```
 
-This will run ALL scrapers sequentially. All files will be saved in timestamped folders.
+### Option 2: Run Just One Scraper
 
-### Option 2: Run a Single Scraper
+If you only want to download from one supplier:
 
 ```bash
 # Run only AutoCar
@@ -125,161 +128,163 @@ python autobot.py
 
 # Run only Materom
 python materom.py
+
+# Run only Neoparta
+python neoparta.py
+
+# Run only Brechmann
+python brechmann.py
+
+# Run only Conex
+python conex.py
+
+# Run only Technoparts
+python technoparts.py
+
+# Run only APF Autoparts
+python apfautoparts.py
 ```
 
-### Option 3: Run with Visible Browser (for debugging)
+### Option 3: Run with Visible Browser (For Debugging)
 
-```bash
-# In autobot.py, change:
-asyncio.run(run("email", "password", headless=False))
+If something isn't working and you want to see what's happening:
 
-# This opens the browser window so you can see what's happening
-```
+1. Open the scraper file (e.g., `autobot.py`)
+2. Find the line that says `headless=True`
+3. Change it to `headless=False`
+4. Run the scraper again
+
+Now you'll see the browser window open and you can watch the program work!
 
 ---
 
-## 📁 Where Are My Files?
+## 📁 Where Are My Downloaded Files?
 
-After running, check the `runs/` folder:
+After running a scraper, your files will be saved in the `runs/` folder. The structure looks like this:
 
 ```
 runs/
-├── autobot_run_2026-Feb-19_0900/
-│   ├── files/
-│   │   ├── BMW_price_list.xlsx
-│   │   ├── FORD_prices.csv
-│   │   └── ...
-│   ├── screenshots/
-│   └── execution_report.log
+├── autobot_run_2026-Feb-25_0900/
+│   ├── FILES/           # Your downloaded Excel/CSV files go here
+│   ├── SCREENSHOTS/    # Debug screenshots
+│   └── LOGS/           # Log files
 │
-├── materom_run_2026-Feb-19_0915/
-│   └── ...
+├── materom_run_2026-Feb-25_0915/
+│   ├── FILES/
+│   ├── SCREENSHOTS/
+│   └── LOGS/
 │
-└── master_batch_run_2026-Feb-19_0900/
-    └── ...
+└── (and so on for each supplier)
 ```
+
+The folders are automatically created with timestamps so you know when each run happened.
 
 ---
 
-## 🔧 Common Issues & Solutions
+## 🔧 Troubleshooting Common Problems
 
-### "ModuleNotFoundError: No module named 'playwright'"
+### Problem: "ModuleNotFoundError: No module named 'playwright'"
 
-**Solution:**
+**Solution:** Run this command:
 ```bash
-pip install playwright pandas openpyxl
+pip install playwright pandas openpyxl python-dotenv
 ```
 
-### "Browser won't launch"
+### Problem: "Browser won't launch" or "Can't find chromium"
 
-**Solution:**
+**Solution:** Install the browser:
 ```bash
 playwright install chromium
 ```
 
-### "Login failed" or "Can't find the download button"
+### Problem: "Login Failed" or "Can't access the website"
+
+**Solution:**
+1. Check your credentials in the `.env` file
+2. Make sure there are no extra spaces or quotes
+3. Run with `headless=False` to see what's happening
+4. Check the log files in the `runs/` folder
+
+### Problem: Files aren't downloading
+
+**Possible reasons:**
+- The website might have changed its layout
+- You might need to accept terms/conditions on the website first
+- The download buttons might be in a different location
 
 **Solution:**
 1. Run with `headless=False` to see the browser
-2. Check the screenshots in `runs/{source}_run_*/screenshots/`
-3. Check `execution_report.log` for error messages
+2. Check the screenshots in `runs/{scraper_name}_run_*/SCREENSHOTS/`
+3. Check the log files for error messages
 
-### Files aren't downloading
+### Problem: "Permission denied" or "Can't create folder"
 
 **Solution:**
-- Some suppliers require you to accept terms first
-- Check if the website layout changed
-- Look at screenshots to see what's on the page
+- Make sure you're not running the program from a read-only location
+- Try running your terminal as Administrator (Windows) or with sudo (Mac/Linux)
 
 ---
 
-## 📝 Editing Credentials
+## 📖 Understanding the Code Files
 
-Each scraper has credentials at the bottom of the file:
+Here's what each file does:
 
-```python
-# In autobot.py (at the bottom)
-if __name__ == "__main__":
-    asyncio.run(run("your-email@example.com", "your-password", headless=False))
-```
-
-**For Materom** (in materom.py):
-```python
-if __name__ == "__main__":
-    asyncio.run(run("materom.user", "1ZlP8DFfqtfl!", headless=False))
-```
-
----
-
-## 🔄 Adding a New Scraper
-
-Want to add a new supplier? Here's how:
-
-1. **Create a new file** (e.g., `new supplier.py`)
-
-2. **Copy the structure from autobot.py** - it has all the common functions
-
-3. **Change these settings** at the top:
-```python
-LOGIN_URL = "https://new-supplier.com/login"
-EMAIL_SELECTOR = "#username"     # CSS selector for email field
-PASSWORD_SELECTOR = "#password"   # CSS selector for password
-LOGIN_BUTTON_SELECTOR = "#submit" # Login button selector
-DOWNLOAD_BUTTON_SELECTOR = ".download-btn" # Download button
-```
-
-4. **Add to extract.py**:
-```python
-import new_supplier
-
-# In the scrapers list:
-("New Supplier", new_supplier),
-```
-
-5. **Run it**:
-```bash
-python new_supplier.py
-```
+| File | What It Does |
+|------|--------------|
+| `utils.py` | Common functions used by all scrapers (login, download, etc.) |
+| `extract.py` | Master file that runs all scrapers at once |
+| `autobot.py` | Scraper for AutoCar website |
+| `materom.py` | Scraper for Materom website |
+| `neoparta.py` | Scraper for Neoparta website |
+| `brechmann.py` | Scraper for Brechmann website |
+| `conex.py` | Scraper for Conex website |
+| `technoparts.py` | Scraper for Technoparts website |
+| `apfautoparts.py` | Scraper for APF Autoparts website |
+| `.env` | Your credentials (username/password) - YOU create this file |
 
 ---
 
-## 📊 Understanding the Logs
+## 📊 How to Read the Log Files
 
-The `execution_report.log` file shows:
+After each run, a log file is created showing what happened:
 
 ```
-[2026-02-19 09:00:15] INFO: --- STARTING SCRAPER: autobot_run_2026-Feb-19_0900 ---
-[2026-02-19 09:00:16] INFO: ACTION: Navigating to Login
-[2026-02-19 09:00:20] INFO: LOGIN STATUS: 200
-[2026-02-19 09:00:21] INFO: ACTION: Navigating to Price Files
-[2026-02-19 09:00:25] INFO: FILES FOUND: 25
-[2026-02-19 09:00:30] INFO: DOWNLOADED (1/25): BMW_prices.xlsx
-[2026-02-19 09:00:35] INFO: DOWNLOADED (2/25): FORD_prices.xlsx
-...
-[2026-02-19 09:05:00] INFO: --- FINAL REPORT ---
-[2026-02-19 09:05:00] INFO: Duration: 0:04:45
-[2026-02-19 09:05:00] INFO: Successful Downloads: 25
+[2026-02-25 09:00:15] INFO: --- STARTING SCRAPER: autobot ---
+[2026-02-25 09:00:20] INFO: LOGIN STATUS: Success
+[2026-02-25 09:00:25] INFO: Found 25 price files
+[2026-02-25 09:00:30] INFO: DOWNLOADED: BMW_prices.xlsx
+[2026-02-25 09:00:35] INFO: DOWNLOADED: FORD_prices.xlsx
+[2026-02-25 09:05:00] INFO: --- FINAL REPORT ---
+[2026-02-25 09:05:00] INFO: Duration: 0:04:45
+[2026-02-25 09:05:00] INFO: Successful Downloads: 25
 ```
+
+- **INFO** = Normal information
+- **WARNING** = Something might be wrong
+- **ERROR** = Something went wrong
+- **CRITICAL** = Serious problem, the scraper stopped
 
 ---
 
-## 🆘 Need Help?
+## 🆘 Getting More Help
 
-1. **Check the logs** - `execution_report.log` has detailed errors
-2. **Check the screenshots** - See what the browser saw
-3. **Run in visible mode** - Set `headless=False` to watch the browser work
-4. **Ask for help** - Note the exact error message and what you were trying to do
+If you need help:
+
+1. **Check the logs** - Open `runs/{scraper}/LOGS/execution_report.log`
+2. **Look at screenshots** - Check `runs/{scraper}/SCREENSHOTS/`
+3. **Run in visible mode** - Set `headless=False` to watch the browser
+4. **Ask for help** - Write down the exact error message and what you were trying to do
 
 ---
 
-## 📌 Quick Reference Commands
+## 📌 Quick Reference Cheat Sheet
 
 ```bash
-# Install everything
-pip install playwright pandas openpyxl
+# First time setup
+pip install playwright pandas openpyxl python-dotenv
 playwright install chromium
 
-# Run all scrapers
+# Run everything
 python extract.py
 
 # Run one scraper
@@ -287,10 +292,30 @@ python autobot.py
 python materom.py
 python neoparta.py
 
-# Run with visible browser (debugging)
-# Edit the file and change headless=False
+# View downloaded files
+# Open the runs/FILES/ folder
 ```
 
 ---
 
+## ⚙️ Advanced: Adding a New Supplier
+
+Want to add a new supplier? Here's how:
+
+1. **Create a new file** (e.g., `new_supplier.py`)
+2. **Copy the structure** from one of the existing scrapers
+3. **Change these settings** at the top of the file:
+   ```python
+   LOGIN_URL = "https://new-supplier.com/login"
+   USERNAME_SELECTOR = "#username"      # CSS selector for username
+   PASSWORD_SELECTOR = "#password"        # CSS selector for password
+   LOGIN_BUTTON_SELECTOR = "#submit"      # Login button
+   DOWNLOAD_BUTTON_SELECTOR = ".download" # Download button
+   ```
+4. **Add to extract.py** - Import your new scraper and add it to the list
+
+---
+
 **Happy Scraping! 🚗📦**
+
+If you have any questions or run into issues, don't hesitate to ask for help!

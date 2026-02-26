@@ -100,7 +100,7 @@ async def download_tab_content(page, tab_name, base_download_dir):
 async def run(username, password, headless=True):
     """Main execution logic."""
     dirs = create_run_directory("neoparta")
-    logger = setup_logging(dirs["base_dir"])
+    logger = setup_logging(dirs["base_dir"], dirs["log_dir"])
     
     playwright, browser, page = await init_browser(headless=headless)
     total_downloads = 0

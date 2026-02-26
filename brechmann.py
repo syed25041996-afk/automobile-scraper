@@ -137,7 +137,7 @@
 # async def run(username, password, headless=True):
 #     """Main Brechmann scraper entry point."""
 #     dirs = create_run_directory("brechmann") 
-#     logger = setup_logging(dirs["base_dir"])
+#     logger = setup_logging(dirs["base_dir"], dirs["log_dir"])
     
 #     logger.info(f"--- STARTING BRECHMANN SCRAPER ---")
     
